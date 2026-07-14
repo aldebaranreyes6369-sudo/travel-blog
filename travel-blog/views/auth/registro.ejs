@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: 'Crear cuenta' }) %>
+</head>
+<body>
+  <div class="wrap">
+    <div class="login-box">
+      <p class="brand" style="font-size:1.4rem;">Crear cuenta</p>
+      <p style="color:var(--paper-muted); font-size:0.85rem;">Para poder comentar en los destinos</p>
+      <form method="POST" action="/registro">
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+        <input type="email" name="email" placeholder="Correo" required>
+        <input type="password" name="password" placeholder="Contraseña (minimo 6 caracteres)" minlength="6" required>
+        <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--paper-muted); text-align:left; margin:4px 0 14px;">
+          <input type="checkbox" name="notificar_nuevos_destinos" style="width:auto; margin:0;">
+          Notificarme por correo cuando se agregue un nuevo destino
+        </label>
+        <button class="btn" type="submit" style="width:100%;">Crear cuenta</button>
+      </form>
+      <% if (error) { %><p class="error-msg"><%= error %></p><% } %>
+      <p style="margin-top:16px; font-size:0.85rem; color:var(--paper-muted);">
+        ¿Ya tienes cuenta? <a href="/login" style="color:var(--gold);">Inicia sesion</a>
+      </p>
+      <p><a href="/" style="color:var(--paper-muted); font-size:0.85rem;">&larr; Volver al sitio</a></p>
+    </div>
+  </div>
+</body>
+</html>

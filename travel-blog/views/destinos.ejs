@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('partials/head', { titulo: 'Destinos — Explorando el mundo' }) %>
+</head>
+<body>
+  <div class="wrap">
+
+    <p class="breadcrumb"><a href="/">&larr; Inicio</a></p>
+    <header class="site-header" style="text-align:left; padding-top:0;">
+      <p class="brand" style="font-size:1.7rem;">Destinos</p>
+    </header>
+
+    <% if (paises.length > 0) { %>
+      <% paises.forEach(function(p) { %>
+        <a class="pais-row" href="/destinos/<%= p.slug %>" style="background-image:url('<%= p.foto_portada || '' %>')">
+          <span class="label"><strong><%= p.nombre %></strong></span>
+        </a>
+      <% }) %>
+    <% } else { %>
+      <div class="empty-state">Aun no hay destinos agregados. <a href="/admin">Agrega el primero desde el panel</a>.</div>
+    <% } %>
+
+    <%- include('partials/footer') %>
+  </div>
+</body>
+</html>

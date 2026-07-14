@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="site-header">
+      <p class="brand">Explorando el mundo</p>
+      <p class="tagline">Fotos y notas de cada lugar que visito</p>
+    </header>
+
+    <!-- Mapa mundial estilizado con los paises visitados marcados -->
+    <div class="map-card">
+      <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="400" height="180" rx="10" fill="transparent"/>
+        <path class="land" d="M30 55 Q65 35 100 52 L112 80 Q90 102 55 96 Z"/>
+        <path class="land" d="M55 100 Q78 106 84 132 L72 152 Q56 146 50 118 Z"/>
+        <path class="land" d="M165 48 Q198 32 232 48 L238 76 Q208 92 176 80 Z"/>
+        <path class="land" d="M188 84 Q212 90 206 122 L194 144 Q178 132 180 100 Z"/>
+        <path class="land" d="M260 42 Q305 30 342 52 L348 78 Q312 94 272 76 Z"/>
+        <path class="land" d="M298 88 Q332 94 326 116 L308 122 Q292 110 298 88 Z"/>
+        <% paises.forEach(function(p) { %>
+          <circle class="pin" cx="<%= p.pos_x %>" cy="<%= p.pos_y %>" r="5"></circle>
+        <% }) %>
+      </svg>
+      <p class="caption"><span class="gold">&#128204;</span> <%= paises.length %> <%= paises.length === 1 ? 'pais visitado' : 'paises visitados' %></p>
+    </div>
+
+    <!-- Carrusel: explora por pais -->
+    <div class="section-heading">
+      <h2>Explora por pais</h2>
+      <a class="see-all" href="/destinos">Explorar todos &rarr;</a>
+    </div>
+
+    <% if (paises.length > 0) { %>
+      <div class="carousel" data-carousel>
+        <button class="carousel-arrow prev" data-prev aria-label="Anterior">&#8249;</button>
+        <div class="carousel-track" data-track>
+          <% paises.forEach(function(p) { %>
+            <a class="carousel-card" data-dot-target href="/destinos/<%= p.slug %>"
+               style="background-image:url('<%= p.foto_portada || '' %>')">
+              <span class="label"><strong><%= p.nombre %></strong></span>
+            </a>
+          <% }) %>
+        </div>
+        <button class="carousel-arrow next" data-next aria-label="Siguiente">&#8250;</button>
+        <div class="carousel-dots">
+          <% paises.forEach(function(p, i) { %><span data-dot></span><% }) %>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="empty-state">Aun no hay paises agregados. <a href="/admin">Agrega el primero desde el panel</a>.</div>
+    <% } %>
+
+    <!-- Foto panoramica destacada -->
+    <div class="panoramica" style="<%= fotoPanoramica ? `background-image:url('${fotoPanoramica}')` : '' %>">
+      <% if (!fotoPanoramica) { %><span>Sube tu primera foto para verla aqui</span><% } %>
+    </div>
+
+    <!-- Suscripcion -->
+    <div class="subscribe" id="suscripcion">
+      <div>
+        <strong>Recibe aviso de nuevos viajes</strong><br>
+        <span style="color:var(--paper-muted); font-size:0.8rem;">Sin spam, solo fotos nuevas</span>
+      </div>
+      <form action="/suscribirse" method="POST">
+        <input type="email" name="email" placeholder="tu@correo.com" required>
+        <label style="display:flex; align-items:center; gap:6px; font-size:0.78rem; color:var(--paper-muted); white-space:nowrap;">
+          <input type="checkbox" name="notificar" checked style="width:auto; margin:0;">
+          Avísame de nuevos destinos
+        </label>
+        <button class="btn" type="submit">Suscribirme</button>
+      </form>
+    </div>
+
+    <%- include('partials/footer') %>
+  </div>
+</body>
+</html>

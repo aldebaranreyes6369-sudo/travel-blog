@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: 'Nueva contraseña' }) %>
+</head>
+<body>
+  <div class="wrap">
+    <div class="login-box">
+      <% if (!valido) { %>
+        <p class="brand" style="font-size:1.4rem;">Enlace invalido o vencido</p>
+        <p style="color:var(--paper-muted); font-size:0.85rem;">
+          Este enlace ya no es valido (duran 1 hora). Solicita uno nuevo.
+        </p>
+        <p style="margin-top:14px;"><a href="/recuperar" class="btn" style="display:inline-block;">Pedir nuevo enlace</a></p>
+      <% } else { %>
+        <p class="brand" style="font-size:1.4rem;">Escribe tu nueva contraseña</p>
+        <form method="POST" action="/restablecer/<%= token %>">
+          <input type="password" name="password" placeholder="Nueva contraseña (minimo 6 caracteres)" minlength="6" required>
+          <button class="btn" type="submit" style="width:100%;">Guardar nueva contraseña</button>
+        </form>
+        <% if (error) { %><p class="error-msg"><%= error %></p><% } %>
+      <% } %>
+      <p style="margin-top:16px;"><a href="/login" style="color:var(--paper-muted); font-size:0.85rem;">&larr; Volver a iniciar sesion</a></p>
+    </div>
+  </div>
+</body>
+</html>

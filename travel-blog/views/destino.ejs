@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('partials/head', { titulo: pais.nombre + ' — Explorando el mundo' }) %>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="breadcrumb" style="justify-content:space-between;">
+      <a href="/destinos">&larr; Destinos</a>
+      <% if (userId) { %>
+        <span style="display:flex; align-items:center; gap:10px;">
+          Hola, <%= userNombre %>
+          <form method="POST" action="/logout" style="display:inline;">
+            <input type="hidden" name="volver_a" value="/destinos/<%= pais.slug %>">
+            <button type="submit" class="btn secondary" style="padding:4px 10px; font-size:0.75rem;">Cerrar sesion</button>
+          </form>
+        </span>
+      <% } else { %>
+        <span><a href="/login">Iniciar sesion</a> · <a href="/registro">Registrarme</a></span>
+      <% } %>
+    </div>
+    <header class="site-header" style="text-align:left; padding-top:0;">
+      <p class="brand" style="font-size:1.7rem; margin-bottom:2px;"><%= pais.nombre %></p>
+      <p class="tagline"><%= ciudades.length %> <%= ciudades.length === 1 ? 'ciudad' : 'ciudades' %></p>
+    </header>
+
+    <% if (ciudades.length === 0) { %>
+      <div class="empty-state">Aun no hay ciudades para este pais. <a href="/admin">Agrega una desde el panel</a>.</div>
+    <% } %>
+
+    <% ciudades.forEach(function(ciudad, ci) { %>
+      <div class="ciudad-block" id="<%= ciudad.slug %>">
+        <h3><%= ciudad.nombre %></h3>
+        <% if (ciudad.descripcion) { %><p class="desc"><%= ciudad.descripcion %></p><% } %>
+
+        <% if (ciudad.fotos.length > 0) { %>
+          <div class="foto-carousel" data-carousel>
+            <button class="carousel-arrow prev" data-prev aria-label="Foto anterior">&#8249;</button>
+            <div class="foto-track" data-track>
+              <% ciudad.fotos.forEach(function(foto) { %>
+                <div class="foto" style="background-image:url('<%= foto.url_imagen %>')" title="<%= foto.descripcion || '' %>"></div>
+              <% }) %>
+            </div>
+            <button class="carousel-arrow next" data-next aria-label="Foto siguiente">&#8250;</button>
+            <div class="carousel-dots">
+              <% ciudad.fotos.forEach(function() { %><span data-dot></span><% }) %>
+            </div>
+          </div>
+        <% } else { %>
+          <div class="foto-track">
+            <div class="foto vacia">Aun sin fotos. Agregalas desde el panel de administracion.</div>
+          </div>
+        <% } %>
+
+        <!-- Zona de comentarios de esta ciudad -->
+        <div class="comentarios">
+          <p class="comentarios-titulo">
+            &#128172; Comentarios
+            <% if (ciudad.comentarios.length > 0) { %><span>(<%= ciudad.comentarios.length %>)</span><% } %>
+          </p>
+
+          <% if (ciudad.comentarios.length > 0) { %>
+            <ul class="comentarios-lista">
+              <% ciudad.comentarios.forEach(function(c) { %>
+                <li>
+                  <strong><%= c.autor %></strong>
+                  <span class="fecha"><%= new Date(c.creado_en).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }) %></span>
+                  <p><%= c.contenido %></p>
+                </li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p class="sin-comentarios">Se el primero en comentar sobre <%= ciudad.nombre %>.</p>
+          <% } %>
+
+          <% if (userId) { %>
+            <form class="comentario-form" method="POST" action="/ciudades/<%= ciudad.id %>/comentarios">
+              <input type="hidden" name="volver_a" value="/destinos/<%= pais.slug %>#<%= ciudad.slug %>">
+              <textarea name="contenido" maxlength="500" placeholder="Escribe un comentario sobre <%= ciudad.nombre %>..." required></textarea>
+              <button class="btn" type="submit">Comentar</button>
+            </form>
+          <% } else { %>
+            <p class="comentario-cta">
+              <a href="/login">Inicia sesion</a> o <a href="/registro">crea una cuenta</a> para comentar.
+            </p>
+          <% } %>
+        </div>
+      </div>
+    <% }) %>
+
+    <%- include('partials/footer') %>
+  </div>
+</body>
+</html>

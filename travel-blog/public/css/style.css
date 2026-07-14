@@ -1,0 +1,483 @@
+/* ============================================
+   Paleta: "diario de viaje / pasaporte"
+   ============================================ */
+:root {
+  --ink: #12202a;          /* fondo principal, azul tinta oscuro */
+  --ink-soft: #1b2e3a;     /* superficies elevadas */
+  --paper: #f4efe3;        /* texto claro tipo papel */
+  --paper-muted: #b9c2c4;  /* texto secundario */
+  --gold: #c9a227;         /* acento principal: sello dorado */
+  --coral: #e2725b;        /* acento secundario: tinta de sello */
+  --line: rgba(244, 239, 227, 0.14);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+
+img { max-width: 100%; display: block; }
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ============================================
+   Encabezado / marca
+   ============================================ */
+.site-header {
+  padding: 28px 0 8px;
+  text-align: center;
+}
+
+.site-header .brand {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  font-weight: 600;
+  margin: 0 0 6px;
+  letter-spacing: 0.01em;
+}
+
+.site-header .tagline {
+  color: var(--paper-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--paper-muted);
+  padding: 20px 0 4px;
+}
+.breadcrumb a:hover { color: var(--gold); }
+
+/* ============================================
+   Sello / "stamp" -- elemento distintivo
+   ============================================ */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-family: var(--font-display);
+  transform: rotate(-8deg);
+}
+
+/* ============================================
+   Mapa del inicio
+   ============================================ */
+.map-card {
+  background: var(--ink-soft);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 24px 0;
+  text-align: center;
+}
+.map-card svg { width: 100%; height: auto; }
+.map-card .pin { fill: var(--coral); }
+.map-card .land { fill: rgba(244, 239, 227, 0.09); }
+.map-card .caption {
+  font-size: 0.8rem;
+  color: var(--paper-muted);
+  margin-top: 10px;
+}
+.map-card .caption .gold { color: var(--gold); }
+
+/* ============================================
+   Seccion "explora por pais" (carrusel del inicio)
+   ============================================ */
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 30px 0 12px;
+}
+.section-heading h2 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0;
+}
+.section-heading .see-all {
+  font-size: 0.82rem;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.section-heading .see-all:hover { text-decoration: underline; }
+
+.carousel {
+  position: relative;
+}
+.carousel-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.carousel-track::-webkit-scrollbar { display: none; }
+
+.carousel-card {
+  position: relative;
+  flex: 0 0 calc(50% - 6px);
+  scroll-snap-align: start;
+  height: 150px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ink-soft);
+  background-size: cover;
+  background-position: center;
+}
+.carousel-card .label {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 12px 14px;
+  background: linear-gradient(transparent, rgba(18, 32, 42, 0.85));
+}
+.carousel-card .label strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(18, 32, 42, 0.55);
+  backdrop-filter: blur(3px);
+  color: var(--paper);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  z-index: 2;
+}
+.carousel-arrow:hover { background: rgba(18, 32, 42, 0.8); }
+.carousel-arrow.prev { left: 8px; }
+.carousel-arrow.next { right: 8px; }
+
+.carousel-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 0; right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  z-index: 2;
+  pointer-events: none;
+}
+.carousel-dots span {
+  width: 12px; height: 3px; border-radius: 2px;
+  background: rgba(244, 239, 227, 0.35);
+}
+.carousel-dots span.active { background: rgba(244, 239, 227, 0.95); }
+
+/* ============================================
+   Foto panoramica destacada
+   ============================================ */
+.panoramica {
+  height: 180px;
+  border-radius: 14px;
+  background: var(--ink-soft) center/cover no-repeat;
+  margin: 24px 0;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--paper-muted);
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   Suscripcion
+   ============================================ */
+.subscribe {
+  background: var(--ink-soft);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 24px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.subscribe form {
+  display: flex;
+  gap: 8px;
+  flex: 1;
+  min-width: 220px;
+}
+.subscribe input[type=email] {
+  flex: 1;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+}
+.btn {
+  background: var(--gold);
+  color: var(--ink);
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.secondary {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--paper);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.site-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 32px;
+  padding: 20px 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+.site-footer a { color: var(--paper-muted); font-size: 1.2rem; transition: color .15s; }
+.site-footer a:hover { color: var(--gold); }
+.site-footer .divider { width: 1px; height: 18px; background: var(--line); }
+
+/* ============================================
+   Pagina Destinos (filas por pais)
+   ============================================ */
+.pais-row {
+  position: relative;
+  height: 110px;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: var(--ink-soft) center/cover no-repeat;
+  display: block;
+}
+.pais-row .label {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 14px 16px;
+  background: linear-gradient(transparent, rgba(18, 32, 42, 0.85));
+}
+.pais-row .label strong {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ============================================
+   Pagina de pais individual (filas por ciudad)
+   ============================================ */
+.ciudad-block { margin: 26px 0; }
+.ciudad-block h3 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+.ciudad-block .desc {
+  color: var(--paper-muted);
+  font-size: 0.85rem;
+  margin: 0 0 10px;
+}
+
+.foto-carousel { position: relative; }
+.foto-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.foto-track::-webkit-scrollbar { display: none; }
+.foto-track .foto {
+  flex: 0 0 calc(50% - 6px);
+  scroll-snap-align: start;
+  height: 190px;
+  border-radius: 14px;
+  background: var(--ink-soft) center/cover no-repeat;
+}
+.foto-track .foto.vacia {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--paper-muted); font-size: 0.75rem; text-align: center; padding: 10px;
+}
+
+/* ============================================
+   Comentarios (por ciudad)
+   ============================================ */
+.comentarios {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.comentarios-titulo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--paper-muted);
+}
+.comentarios-titulo span { font-weight: 400; }
+
+.comentarios-lista {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.comentarios-lista li {
+  background: var(--ink-soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.comentarios-lista strong { font-size: 0.85rem; }
+.comentarios-lista .fecha {
+  font-size: 0.72rem;
+  color: var(--paper-muted);
+  margin-left: 8px;
+}
+.comentarios-lista p {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--paper);
+  word-break: break-word;
+}
+
+.sin-comentarios {
+  font-size: 0.82rem;
+  color: var(--paper-muted);
+  margin: 0 0 14px;
+}
+
+.comentario-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.comentario-form textarea {
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  min-height: 64px;
+  resize: vertical;
+}
+.comentario-form .btn { align-self: flex-start; }
+
+.comentario-cta {
+  font-size: 0.82rem;
+  color: var(--paper-muted);
+}
+.comentario-cta a { color: var(--gold); }
+
+/* ============================================
+   Empty states
+   ============================================ */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--paper-muted);
+}
+.empty-state a { color: var(--gold); }
+
+/* ============================================
+   Admin
+   ============================================ */
+.admin-card {
+  background: var(--ink-soft);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+.admin-card h2 { font-family: var(--font-display); font-size: 1.1rem; margin: 0 0 14px; }
+
+.admin-list-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px;
+}
+.admin-list-item .thumb {
+  width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
+  background: var(--ink) center/cover no-repeat;
+}
+.admin-list-item .info { flex: 1; min-width: 0; }
+.admin-list-item .info strong { display: block; font-size: 0.9rem; }
+.admin-list-item .info span { font-size: 0.75rem; color: var(--paper-muted); }
+.admin-list-item .actions { display: flex; gap: 10px; }
+.admin-list-item .actions button {
+  background: none; border: none; color: var(--paper-muted); cursor: pointer; font-size: 1rem;
+}
+.admin-list-item .actions button:hover { color: var(--coral); }
+
+.ciudad-admin-block { margin-left: 18px; margin-bottom: 10px; }
+
+form.inline-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+form.inline-form input, form.inline-form textarea {
+  background: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 10px; color: var(--paper); font-family: var(--font-body); font-size: 0.85rem;
+}
+form.inline-form input[type=text], form.inline-form textarea { flex: 1; min-width: 160px; }
+
+.login-box {
+  max-width: 340px;
+  margin: 80px auto;
+  background: var(--ink-soft);
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+}
+.login-box input {
+  width: 100%; margin: 14px 0; padding: 10px 12px;
+  background: var(--ink); border: 1px solid var(--line); border-radius: 8px; color: var(--paper);
+}
+.error-msg { color: var(--coral); font-size: 0.85rem; }
+
+/* ============================================
+   Responsivo
+   ============================================ */
+@media (max-width: 560px) {
+  .carousel-card { flex-basis: calc(80% - 6px); }
+  .foto-track .foto { flex-basis: calc(80% - 6px); }
+  .subscribe { flex-direction: column; align-items: stretch; }
+  .subscribe form { min-width: 0; }
+}
+
+@media (min-width: 900px) {
+  .carousel-card { height: 190px; }
+}

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: 'Acceso admin' }) %>
+</head>
+<body>
+  <div class="wrap">
+    <div class="login-box">
+      <p class="brand" style="font-size:1.4rem;">Panel de administracion</p>
+      <form method="POST" action="/admin/login">
+        <input type="password" name="password" placeholder="Contraseña" required>
+        <button class="btn" type="submit" style="width:100%;">Entrar</button>
+      </form>
+      <% if (error) { %><p class="error-msg"><%= error %></p><% } %>
+      <p style="margin-top:16px;"><a href="/" style="color:var(--paper-muted); font-size:0.85rem;">&larr; Volver al sitio</a></p>
+    </div>
+  </div>
+</body>
+</html>

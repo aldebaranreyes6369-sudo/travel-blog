@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <%- include('../partials/head', { titulo: 'Recuperar contraseña' }) %>
+</head>
+<body>
+  <div class="wrap">
+    <div class="login-box">
+      <p class="brand" style="font-size:1.4rem;">Recuperar contraseña</p>
+
+      <% if (enviado) { %>
+        <p style="color:var(--paper-muted); font-size:0.9rem; margin-top:14px;">
+          Si ese correo tiene una cuenta registrada, te enviamos un enlace para
+          restablecer tu contraseña. Revisa tu bandeja de entrada (y spam).
+        </p>
+      <% } else { %>
+        <p style="color:var(--paper-muted); font-size:0.85rem;">Escribe tu correo y te mandamos un enlace</p>
+        <form method="POST" action="/recuperar">
+          <input type="email" name="email" placeholder="Correo" required>
+          <button class="btn" type="submit" style="width:100%;">Enviar enlace</button>
+        </form>
+        <% if (error) { %><p class="error-msg"><%= error %></p><% } %>
+      <% } %>
+
+      <p style="margin-top:16px;"><a href="/login" style="color:var(--paper-muted); font-size:0.85rem;">&larr; Volver a iniciar sesion</a></p>
+    </div>
+  </div>
+</body>
+</html>
