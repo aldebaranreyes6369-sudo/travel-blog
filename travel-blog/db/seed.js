@@ -1,6 +1,4 @@
-require('dotenv').config();
 const pool = require('./pool');
-const initSchema = require('./schema');
 
 // pos_x / pos_y ubican el punto de cada pais sobre el mapa estilizado del inicio
 // (viewBox 0 0 400 180). Son posiciones aproximadas, solo decorativas.
@@ -60,9 +58,7 @@ const PAISES = [
   },
 ];
 
-async function seed() {
-  await initSchema();
-
+async function seedDestinos() {
   for (const pais of PAISES) {
     const { rows } = await pool.query(
       `INSERT INTO paises (nombre, slug, pos_x, pos_y)
@@ -85,12 +81,22 @@ async function seed() {
     }
     console.log(`Listo: ${pais.nombre} (${pais.ciudades.length} ciudades)`);
   }
-
-  console.log('\nBase de datos poblada. Ahora entra a /admin para subir las fotos de cada ciudad.');
-  process.exit(0);
+  console.log('Base de datos poblada con los destinos iniciales.');
 }
 
-seed().catch((err) => {
-  console.error('Error al poblar la base de datos:', err);
-  process.exit(1);
-});
+module.exports = seedDestinos;
+
+// Permite seguir corriendo "node db/seed.js" manualmente en local si se quiere,
+// ademas de que el servidor lo llame solo al arrancar (ver server.js).
+if (require.main === module) {
+  require('dotenv').config();
+  const initSchema = require('./schema');
+
+  initSchema()
+    .then(seedDestinos)
+    .then(() => process.exit(0))
+    .catch((err) => {
+      console.error('Error al poblar la base de datos:', err);
+      process.exit(1);
+    });
+}
