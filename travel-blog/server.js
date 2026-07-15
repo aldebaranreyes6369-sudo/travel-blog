@@ -3,6 +3,7 @@ const express = require('express');
 const session = require('express-session');
 const path = require('path');
 const initSchema = require('./db/schema');
+const seedDestinos = require('./db/seed');
 
 const app = express();
 
@@ -31,6 +32,7 @@ app.use((req, res) => {
 const PORT = process.env.PORT || 3000;
 
 initSchema()
+  .then(() => seedDestinos())
   .then(() => {
     app.listen(PORT, () => {
       console.log(`Servidor corriendo en http://localhost:${PORT}`);
